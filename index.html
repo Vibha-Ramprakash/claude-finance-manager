@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Money, Managed — The Claude Finance Stack</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream: #F5F0E8;
+      --warm: #E8DFD3;
+      --white: #FFFFFF;
+      --dark: #2D2320;
+      --mid: #7A6B62;
+      --berry: #A8174A;
+      --pink: #F2B8C6;
+      --gingham: #E8A0A0;
+      --sage: #6B8856;
+      --dark-sage: #3D5230;
+      --burgundy: #7A1B1B;
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-body: 'DM Sans', -apple-system, sans-serif;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --radius-full: 999px;
+      --shadow-card: 0 2px 12px rgba(45,35,32,0.06);
+      --shadow-lift: 0 4px 20px rgba(45,35,32,0.10);
+    }
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: var(--font-body);
+      background: var(--cream);
+      color: var(--dark);
+      line-height: 1.6;
+      padding: 0 0 80px;
+    }
+
+    /* ─── HERO ─── */
+    .hero {
+      background: var(--dark);
+      padding: 52px 40px 48px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 260px; height: 260px;
+      background: radial-gradient(circle, rgba(168,23,74,0.18), transparent 70%);
+      border-radius: 50%;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -40px; left: 40px;
+      width: 180px; height: 180px;
+      background: radial-gradient(circle, rgba(107,136,86,0.12), transparent 70%);
+      border-radius: 50%;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(255,255,255,0.08);
+      border: 1.5px solid rgba(168,23,74,0.5);
+      color: var(--pink);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 5px 13px;
+      border-radius: var(--radius-full);
+      margin-bottom: 22px;
+    }
+    .badge::before {
+      content: '';
+      width: 5px; height: 5px;
+      background: var(--berry);
+      border-radius: 50%;
+    }
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: 42px;
+      font-weight: 800;
+      color: var(--cream);
+      line-height: 1.15;
+      margin-bottom: 8px;
+    }
+    .hero h1 span { color: var(--pink); }
+    .hero-sub {
+      font-size: 15px;
+      color: #C8BDB8;
+      margin-top: 14px;
+      max-width: 520px;
+      line-height: 1.6;
+    }
+    .hero-divider {
+      width: 48px; height: 3px;
+      background: var(--berry);
+      border-radius: 2px;
+      margin: 18px 0;
+    }
+    .hero-note {
+      margin-top: 22px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(232,223,211,0.15);
+      border-radius: var(--radius-md);
+      padding: 10px 16px;
+      font-size: 12.5px;
+      color: #aaa;
+    }
+    .hero-note span { color: var(--pink); font-weight: 600; }
+
+    /* ─── STATS ROW ─── */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--warm);
+      border-bottom: 1px solid var(--warm);
+    }
+    .stat-cell {
+      background: var(--white);
+      padding: 22px 28px;
+      text-align: center;
+    }
+    .stat-num {
+      font-family: var(--font-display);
+      font-size: 30px;
+      font-weight: 700;
+      color: var(--berry);
+    }
+    .stat-label {
+      font-size: 11.5px;
+      color: var(--mid);
+      margin-top: 4px;
+      font-weight: 500;
+    }
+
+    /* ─── INTRO ─── */
+    .intro {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 40px 32px 12px;
+    }
+    .intro p {
+      font-size: 14.5px;
+      color: var(--mid);
+      line-height: 1.75;
+    }
+    .intro p strong { color: var(--dark); }
+
+    /* ─── SKILL SECTION ─── */
+    .skills-wrap {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 12px 32px 0;
+    }
+    .skill-block {
+      background: var(--white);
+      border: 1px solid var(--warm);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-card);
+      position: relative;
+      overflow: hidden;
+    }
+    .skill-block::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 4px; height: 100%;
+      background: var(--berry);
+      border-radius: 4px 0 0 4px;
+    }
+    .skill-block.sage::before { background: var(--sage); }
+    .skill-block.burg::before { background: var(--burgundy); }
+    .skill-num {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--berry);
+      margin-bottom: 6px;
+    }
+    .skill-block.sage .skill-num { color: var(--sage); }
+    .skill-block.burg .skill-num { color: var(--burgundy); }
+    .skill-title {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 6px;
+    }
+    .skill-tagline {
+      font-size: 13.5px;
+      color: var(--mid);
+      margin-bottom: 20px;
+      line-height: 1.5;
+    }
+    .meta-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .meta-box {
+      background: var(--cream);
+      border: 1px solid var(--warm);
+      border-radius: var(--radius-md);
+      padding: 13px 15px;
+    }
+    .meta-box-label {
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--mid);
+      margin-bottom: 6px;
+    }
+    .meta-box ul {
+      list-style: none;
+      padding: 0;
+    }
+    .meta-box ul li {
+      font-size: 12.5px;
+      color: var(--dark);
+      padding: 2px 0;
+      padding-left: 14px;
+      position: relative;
+      line-height: 1.4;
+    }
+    .meta-box ul li::before {
+      content: '·';
+      position: absolute;
+      left: 4px;
+      color: var(--berry);
+      font-weight: 700;
+    }
+    .skill-block.sage .meta-box ul li::before { color: var(--sage); }
+    .skill-block.burg .meta-box ul li::before { color: var(--burgundy); }
+
+    .prompt-label {
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--berry);
+      margin-bottom: 8px;
+    }
+    .skill-block.sage .prompt-label { color: var(--sage); }
+    .skill-block.burg .prompt-label { color: var(--burgundy); }
+    .prompt-box {
+      background: #FDFAF7;
+      border: 1px solid var(--warm);
+      border-left: 4px solid var(--berry);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      margin-bottom: 16px;
+    }
+    .skill-block.sage .prompt-box { border-left-color: var(--sage); }
+    .skill-block.burg .prompt-box { border-left-color: var(--burgundy); }
+    .prompt-text {
+      font-size: 12.5px;
+      color: var(--mid);
+      line-height: 1.8;
+      font-family: monospace;
+      white-space: pre-wrap;
+    }
+    .prompt-text .placeholder {
+      color: var(--berry);
+      font-weight: 700;
+    }
+    .skill-block.sage .prompt-text .placeholder { color: var(--sage); }
+    .skill-block.burg .prompt-text .placeholder { color: var(--burgundy); }
+    .tip-strip {
+      background: #FDF0F4;
+      border: 1px solid var(--gingham);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      font-size: 12px;
+      color: var(--burgundy);
+      line-height: 1.5;
+    }
+    .skill-block.sage .tip-strip {
+      background: #F1F4EF;
+      border-color: #C8D9BE;
+      color: var(--dark-sage);
+    }
+    .skill-block.burg .tip-strip {
+      background: #FEF8E8;
+      border-color: #E8D8A0;
+      color: #6B4E00;
+    }
+    .tip-strip strong { font-weight: 700; }
+
+    /* ─── DIVIDER ─── */
+    .section-divider {
+      max-width: 680px;
+      margin: 8px auto 24px;
+      padding: 0 32px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .section-divider-line { flex: 1; height: 1px; background: var(--warm); }
+    .section-divider-label {
+      font-size: 10px;
+      color: var(--mid);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* ─── DARK PANEL ─── */
+    .dark-wrap {
+      max-width: 680px;
+      margin: 8px auto 0;
+      padding: 0 32px;
+    }
+    .dark-panel {
+      background: var(--dark);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+    }
+    .dark-panel h2 {
+      font-family: var(--font-display);
+      color: var(--cream);
+      font-size: 22px;
+      margin-bottom: 6px;
+    }
+    .dark-panel .sub {
+      font-size: 13px;
+      color: #9A8A84;
+      margin-bottom: 24px;
+    }
+    .tips-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .tip-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(232,223,211,0.12);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+    .tip-card-num {
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--pink);
+      margin-bottom: 6px;
+    }
+    .tip-card-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--cream);
+      margin-bottom: 5px;
+    }
+    .tip-card-body {
+      font-size: 12px;
+      color: #9A8A84;
+      line-height: 1.6;
+    }
+    .stack-order {
+      border-top: 1px solid rgba(232,223,211,0.12);
+      padding-top: 20px;
+    }
+    .stack-order-title {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #9A8A84;
+      margin-bottom: 14px;
+    }
+    .stack-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+    .stack-row:last-child { margin-bottom: 0; }
+    .stack-dot {
+      width: 28px; height: 28px;
+      background: rgba(168,23,74,0.2);
+      border: 1.5px solid rgba(168,23,74,0.4);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--pink);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .stack-text-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--cream);
+    }
+    .stack-text-body {
+      font-size: 12px;
+      color: #9A8A84;
+      line-height: 1.5;
+    }
+    .stack-connector {
+      width: 1px; height: 10px;
+      background: rgba(168,23,74,0.3);
+      margin-left: 14px;
+      margin-bottom: 2px;
+    }
+
+    /* ─── FOOTER ─── */
+    .footer {
+      max-width: 680px;
+      margin: 28px auto 0;
+      padding: 0 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .footer-handle {
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--mid);
+    }
+    .footer-note {
+      font-size: 11px;
+      color: #B8A8A0;
+      font-style: italic;
+    }
+
+    @media (max-width: 520px) {
+      .hero { padding: 40px 24px 36px; }
+      .hero h1 { font-size: 30px; }
+      .stats-row { grid-template-columns: 1fr; }
+      .intro, .skills-wrap, .section-divider, .dark-wrap, .footer { padding-left: 20px; padding-right: 20px; }
+      .meta-row { grid-template-columns: 1fr; }
+      .tips-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ─── HERO ─── -->
+<div class="hero">
+  <div class="badge">vibha.in.progress · Free Guide</div>
+  <h1>Your Money,<br><span>Managed.</span></h1>
+  <div class="hero-divider"></div>
+  <p class="hero-sub">The Claude Finance Stack — 4 copy-paste skills that give you the money brain nobody taught you in your 20s. No bank logins. No finance degree. Just Claude and your numbers.</p>
+  <div class="hero-note">
+    🔒 <span>Privacy first.</span> None of these skills need your bank login, passwords, or account numbers — only the numbers you choose to share.
+  </div>
+</div>
+
+<!-- ─── STATS ─── -->
+<div class="stats-row">
+  <div class="stat-cell">
+    <div class="stat-num">4</div>
+    <div class="stat-label">skills in the stack</div>
+  </div>
+  <div class="stat-cell">
+    <div class="stat-num">~10</div>
+    <div class="stat-label">minutes to set up</div>
+  </div>
+  <div class="stat-cell">
+    <div class="stat-num">0</div>
+    <div class="stat-label">bank logins needed</div>
+  </div>
+</div>
+
+<!-- ─── INTRO ─── -->
+<div class="intro">
+  <p>
+    Nobody hands you a manual when your first salary hits. Most people either leave it sitting in a bank account earning almost nothing, or spend it without knowing where it went. These 4 Claude prompts fix that — each one is a standalone skill you can run in any Claude conversation, today.
+  </p>
+  <br>
+  <p><strong>How to use this guide:</strong> Open Claude.ai → start a new chat → copy the prompt below → fill in your numbers → run it. That's the whole setup.</p>
+</div>
+
+<!-- ─── SKILLS ─── -->
+<div class="skills-wrap">
+
+  <!-- SKILL 1: LOAN vs INVEST -->
+  <div class="skill-block">
+    <div class="skill-num">Skill 01 of 04</div>
+    <div class="skill-title">The Student Loan Strategist</div>
+    <div class="skill-tagline">Stop guessing whether to aggressively pay off your loan or start investing. This skill runs both scenarios with your real numbers and tells you exactly which move saves you more money long-term.</div>
+
+    <div class="meta-row">
+      <div class="meta-box">
+        <div class="meta-box-label">What you need to provide</div>
+        <ul>
+          <li>Your loan amount (e.g. €40,000)</li>
+          <li>Interest rate (e.g. 7%)</li>
+          <li>Monthly minimum payment</li>
+          <li>How much extra you can put toward it each month</li>
+          <li>Your country (for investment options)</li>
+        </ul>
+      </div>
+      <div class="meta-box">
+        <div class="meta-box-label">What Claude gives you</div>
+        <ul>
+          <li>3 scenarios with exact numbers</li>
+          <li>Total interest paid per scenario</li>
+          <li>Net worth at 5, 10 years for each</li>
+          <li>A clear recommendation + monthly action</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="prompt-label">Copy this prompt → paste into Claude</div>
+    <div class="prompt-box">
+      <div class="prompt-text">I have a student loan of <span class="placeholder">[AMOUNT]</span> at <span class="placeholder">[X]%</span> annual interest. My minimum monthly payment is <span class="placeholder">[AMOUNT]</span>. I have <span class="placeholder">[AMOUNT]</span> extra each month I could put toward either paying off the loan faster or investing.
+
+I live in <span class="placeholder">[COUNTRY]</span>. My investment options are index funds like MSCI World via <span class="placeholder">[DEGIRO / Trade Republic / Vanguard / etc.]</span>.
+
+Run 3 scenarios for me:
+1. Aggressive payoff — all extra money to the loan
+2. Balanced split — split extra between loan + investments
+3. Invest first — pay minimum on loan, invest everything else
+
+For each scenario show me: months to debt-free, total interest paid, and estimated net worth at 10 years. Then tell me which one you recommend and why. Give me one specific action I can take this week.</div>
+    </div>
+
+    <div class="tip-strip">
+      <strong>💡 Pro tip:</strong> If your loan interest rate is below 5%, Option 3 (invest first) almost always wins mathematically. Above 7%, clear the loan first. Between 5–7%, the balanced split is usually best.
+    </div>
+  </div>
+
+  <!-- SKILL 2: LEAK FINDER -->
+  <div class="skill-block sage">
+    <div class="skill-num">Skill 02 of 04</div>
+    <div class="skill-title">The Leak Finder</div>
+    <div class="skill-tagline">Instead of wondering where your salary went 3 weeks after payday — give Claude your transaction history and it maps every forgotten subscription, spending pattern, and silent money drain.</div>
+
+    <div class="meta-row">
+      <div class="meta-box">
+        <div class="meta-box-label">What you need to provide</div>
+        <ul>
+          <li>Your bank's transaction history (CSV or copied text)</li>
+          <li>No account numbers needed — just transactions</li>
+          <li>3 months is ideal, 1 month still works</li>
+          <li>How to get it: Banking app → Statements → Export CSV</li>
+        </ul>
+      </div>
+      <div class="meta-box">
+        <div class="meta-box-label">What Claude gives you</div>
+        <ul>
+          <li>Every subscription + recurring charge found</li>
+          <li>Ones you've forgotten or barely use</li>
+          <li>Top 3 silent spending patterns</li>
+          <li>Monthly amount recoverable + action list</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="prompt-label">Copy this prompt → paste into Claude</div>
+    <div class="prompt-box">
+      <div class="prompt-text">I'm going to paste my last <span class="placeholder">[1–3]</span> months of bank transactions below. Please analyze them and:
+
+1. Find every subscription or recurring charge — list them all
+2. Flag any I might have forgotten about or not be actively using
+3. Identify my top 3 spending patterns that might be quietly draining money
+4. Calculate how much I could recover per month by cutting the obvious ones
+5. Give me a prioritized list: what to cancel now, what to downgrade, what to review
+
+I earn <span class="placeholder">[MONTHLY NET INCOME]</span>/month. I want to redirect any savings toward <span class="placeholder">[investments / loan payoff / emergency fund]</span>.
+
+Here are my transactions:
+<span class="placeholder">[PASTE YOUR TRANSACTIONS HERE]</span></div>
+    </div>
+
+    <div class="tip-strip">
+      <strong>💡 Pro tip:</strong> On most banking apps: tap your profile or account → Statements → select date range → Export as CSV. You'll get a spreadsheet with dates and amounts but no sensitive account details. Safe to paste directly into Claude.
+    </div>
+  </div>
+
+  <!-- SKILL 3: BUDGET ARCHITECT -->
+  <div class="skill-block">
+    <div class="skill-num">Skill 03 of 04</div>
+    <div class="skill-title">The Budget Architect</div>
+    <div class="skill-tagline">Instead of a generic 50/30/20 template that wasn't built for your life — tell Claude your income, goals, and commitments. It builds a zero-based budget where every euro is assigned a job before you spend it.</div>
+
+    <div class="meta-row">
+      <div class="meta-box">
+        <div class="meta-box-label">What you need to provide</div>
+        <ul>
+          <li>Monthly take-home income</li>
+          <li>Fixed monthly commitments (rent, loan, etc.)</li>
+          <li>Any money you send home / family support</li>
+          <li>Your top 1–2 financial goals right now</li>
+        </ul>
+      </div>
+      <div class="meta-box">
+        <div class="meta-box-label">What Claude gives you</div>
+        <ul>
+          <li>A full zero-based budget (every euro assigned)</li>
+          <li>Breakdown by category with percentages</li>
+          <li>Specific amounts for savings + investments</li>
+          <li>What to watch out for based on your profile</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="prompt-label">Copy this prompt → paste into Claude</div>
+    <div class="prompt-box">
+      <div class="prompt-text">Build me a zero-based budget based on my actual life. Here's my situation:
+
+Monthly take-home income: <span class="placeholder">[AMOUNT]</span>
+
+Fixed commitments every month:
+- Rent: <span class="placeholder">[AMOUNT]</span>
+- Student loan: <span class="placeholder">[AMOUNT]</span>
+- <span class="placeholder">[Any other fixed costs]</span>
+
+I also send roughly <span class="placeholder">[AMOUNT]</span>/month to family in <span class="placeholder">[COUNTRY]</span>.
+
+I live in <span class="placeholder">[CITY, COUNTRY]</span>. I want to have a social life but also <span class="placeholder">[invest / pay off debt / build emergency fund — or all three]</span>.
+
+My biggest financial priority right now is: <span class="placeholder">[e.g. start investing / clear debt in 3 years / build 3 months emergency fund]</span>
+
+Please give me a budget where every euro is assigned, with percentages and one "watch out" flag based on where I'm most likely to overspend.</div>
+    </div>
+
+    <div class="tip-strip">
+      <strong>💡 Pro tip:</strong> Zero-based budgeting means every euro gets a category — including fun money, social spending, and small luxuries. Budgets that restrict too hard get abandoned. Tell Claude your real lifestyle and it'll build something you'll actually stick to.
+    </div>
+  </div>
+
+  <!-- SKILL 4: TAX DECODER -->
+  <div class="skill-block burg">
+    <div class="skill-num">Skill 04 of 04</div>
+    <div class="skill-title">The Tax Decoder</div>
+    <div class="skill-tagline">Instead of being surprised at tax time or missing deductions you were entitled to — Claude walks you through what you actually owe, what you can claim, and every expat benefit most people miss in their first year.</div>
+
+    <div class="meta-row">
+      <div class="meta-box">
+        <div class="meta-box-label">What you need to provide</div>
+        <ul>
+          <li>Your nationality + country of residence</li>
+          <li>How long you've lived there</li>
+          <li>Gross annual salary</li>
+          <li>Employment type (employed / freelance / both)</li>
+        </ul>
+      </div>
+      <div class="meta-box">
+        <div class="meta-box-label">What Claude gives you</div>
+        <ul>
+          <li>Expat tax benefits you may qualify for</li>
+          <li>Deductions you can legally claim</li>
+          <li>What to do before your first tax return</li>
+          <li>Subsidies and allowances to apply for now</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="prompt-label">Copy this prompt → paste into Claude</div>
+    <div class="prompt-box">
+      <div class="prompt-text">I'm an expat. Here's my situation:
+
+Nationality: <span class="placeholder">[e.g. Indian]</span>
+Country I'm living and working in: <span class="placeholder">[e.g. Netherlands / Germany / Switzerland]</span>
+How long I've been here: <span class="placeholder">[e.g. 8 months]</span>
+My gross annual salary: <span class="placeholder">[AMOUNT]</span>
+Employment type: <span class="placeholder">[Full-time employee / freelancer / both]</span>
+I also have: <span class="placeholder">[student loan / side income / investments — or none]</span>
+
+Please tell me:
+1. Are there any expat-specific tax schemes or rulings I might qualify for? (e.g. 30% ruling in NL)
+2. What deductions can I claim on my tax return?
+3. Are there any government subsidies or allowances I should apply for?
+4. What are the top 3 mistakes expats in my situation make in their first tax year?
+5. What should I do in the next 30 days to avoid leaving money on the table?
+
+Be specific and practical. No jargon.</div>
+    </div>
+
+    <div class="tip-strip">
+      <strong>💡 Pro tip (Netherlands specifically):</strong> The 30% ruling lets skilled migrants receive 30% of their salary tax-free. On a €70K salary, that's ~€7,000/year back. You must apply within 4 months of your start date — and your employer has to submit it. Ask HR today.
+    </div>
+  </div>
+
+</div>
+
+<!-- ─── DIVIDER ─── -->
+<div class="section-divider">
+  <div class="section-divider-line"></div>
+  <div class="section-divider-label">How to stack all four</div>
+  <div class="section-divider-line"></div>
+</div>
+
+<!-- ─── DARK PANEL ─── -->
+<div class="dark-wrap">
+  <div class="dark-panel">
+    <h2>The Full Stack — In Order</h2>
+    <p class="sub">Run these once to set your financial baseline. Then revisit each one every 3 months.</p>
+
+    <div class="stack-order">
+      <div class="stack-order-title">Recommended sequence</div>
+
+      <div class="stack-row">
+        <div class="stack-dot">1</div>
+        <div>
+          <div class="stack-text-title">Tax Decoder first</div>
+          <div class="stack-text-body">Know what you're actually taking home after all credits and deductions. This is your real number. Everything else is built on it.</div>
+        </div>
+      </div>
+      <div class="stack-connector"></div>
+      <div class="stack-row">
+        <div class="stack-dot">2</div>
+        <div>
+          <div class="stack-text-title">Leak Finder second</div>
+          <div class="stack-text-body">Find the money you're already losing. Recovering €100–€200/month from forgotten subscriptions is free cash — it goes straight toward your goals.</div>
+        </div>
+      </div>
+      <div class="stack-connector"></div>
+      <div class="stack-row">
+        <div class="stack-dot">3</div>
+        <div>
+          <div class="stack-text-title">Budget Architect third</div>
+          <div class="stack-text-body">Now you know your real income and your real spending. Build the budget from this clean baseline — not guesswork.</div>
+        </div>
+      </div>
+      <div class="stack-connector"></div>
+      <div class="stack-row">
+        <div class="stack-dot">4</div>
+        <div>
+          <div class="stack-text-title">Loan Strategist last</div>
+          <div class="stack-text-body">Once the budget is built, you know exactly how much you can throw at your loan vs. invest. Run the scenarios and make a permanent decision — not a monthly one.</div>
+        </div>
+      </div>
+    </div>
+
+    <br>
+    <div style="border-top: 1px solid rgba(232,223,211,0.12); padding-top: 20px;">
+      <div style="font-size:10px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:#9A8A84; margin-bottom:14px;">Bonus tips</div>
+      <div class="tips-grid">
+        <div class="tip-card">
+          <div class="tip-card-num">01</div>
+          <div class="tip-card-title">Save each conversation</div>
+          <div class="tip-card-body">In Claude, create a Project called "My Finances." Paste your details once — Claude remembers them across sessions.</div>
+        </div>
+        <div class="tip-card">
+          <div class="tip-card-num">02</div>
+          <div class="tip-card-title">Run the Leak Finder quarterly</div>
+          <div class="tip-card-body">Subscriptions creep back. New trials auto-renew. A 10-minute check every 3 months keeps your budget tight.</div>
+        </div>
+        <div class="tip-card">
+          <div class="tip-card-num">03</div>
+          <div class="tip-card-title">Ask Claude to explain anything</div>
+          <div class="tip-card-body">If it mentions a term you don't know (e.g. "Box 3 tax", "4% rule") — just ask. It'll explain it in plain English, no judgment.</div>
+        </div>
+        <div class="tip-card">
+          <div class="tip-card-num">04</div>
+          <div class="tip-card-title">This is a starting point, not advice</div>
+          <div class="tip-card-body">Claude gives you the framework and the questions to ask. For big decisions, verify with a certified advisor — especially on tax.</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ─── FOOTER ─── -->
+<div class="footer">
+  <div class="footer-handle">@vibha.in.progress</div>
+  <div class="footer-note">For educational purposes only — not financial advice</div>
+</div>
+
+</body>
+</html>
